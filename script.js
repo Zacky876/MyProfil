@@ -38,16 +38,16 @@ const profileData = {
   ],
   experiences: [
     {
-      date: "2026",
-      title: "Proyek Website Profil",
+      date: "2024",
+      title: "Pengalaman program kerja lapangan",
       description:
-        "Membuat website statis untuk memperkenalkan data diri, skill, dan kontak.",
+        "saya pernah mengikuti program kerja lapangan di PT.Bimasakti Multi Sinergi pada bidang Dev Ops dan InfraNet, di mana saya terlibat dalam pengembangan aplikasi dan pemeliharaan sistemnya.",
     },
     {
       date: "2025",
-      title: "Pengalaman atau Pendidikan",
+      title: "Proyek APP Android Pemesanan Makanan",
       description:
-        "Ganti bagian ini dengan riwayat pendidikan, organisasi, kerja, atau proyek kamu.",
+        "Saya mengembangkan aplikasi Android untuk pemesanan makanan menggunakan Java dan Android Studio. Aplikasi ini memungkinkan pengguna untuk melihat menu, memesan makanan, dan melakukan pembayaran secara online.",
     },
   ],
   contacts: [
