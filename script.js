@@ -24,6 +24,10 @@ const profileData = {
       description: "Menambahkan interaksi sederhana pada halaman web.",
     },
     {
+      title: "C++",
+      description: "Membuat program dan algoritma menggunakan bahasa pemrograman C++.",
+    },
+    {
       title: "Android Development",
       description: "Mengembangkan aplikasi mobile untuk platform Android.",
     },
@@ -32,7 +36,7 @@ const profileData = {
       description: "Mengembangkan dan mengintegrasikan layanan web berbasis REST.",
     },
     {
-      title: "python",
+      title: "Python",
       description: "Membuat skrip, analisis data, dan pengembangan aplikasi menggunakan bahasa pemrograman Python.",
     },
   ],
