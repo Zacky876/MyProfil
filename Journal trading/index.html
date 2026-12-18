@@ -1,0 +1,231 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jurnal Trading</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">JT</div>
+        <div>
+          <h1>Jurnal Trading</h1>
+          <span>Dashboard & input trade</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <button class="active" type="button" data-view-button="dashboard">
+          <span class="nav-icon" aria-hidden="true">#</span>
+          Dashboard
+        </button>
+        <button type="button" data-view-button="journal">
+          <span class="nav-icon" aria-hidden="true">+</span>
+          Input Data
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="dashboardView">
+        <div class="topbar">
+          <div>
+            <h2>Dashboard Bulanan</h2>
+            <p>Ringkasan performa trading berdasarkan bulan yang dipilih.</p>
+          </div>
+          <div class="toolbar">
+            <label class="field-inline">
+              Bulan
+              <input id="monthFilter" type="month">
+            </label>
+            <button class="button secondary" type="button" id="seedButton">Data contoh</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Total Trade</span>
+            <strong id="totalTrades">0</strong>
+            <small id="sessionSummary">Belum ada sesi</small>
+          </article>
+          <article class="stat-card">
+            <span>Win Rate</span>
+            <strong id="winRate">0%</strong>
+            <small id="winLossSummary">0 win / 0 loss</small>
+          </article>
+          <article class="stat-card">
+            <span>Total PNL</span>
+            <strong id="totalPnl">$0.00</strong>
+            <small id="avgPnl">$0.00 rata-rata</small>
+          </article>
+          <article class="stat-card">
+            <span>Balance Akhir</span>
+            <strong id="lastBalance">$0.00</strong>
+            <small id="pipsSummary">0 pips</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <h3>PNL per Trade</h3>
+              <span id="chartMonthLabel"></span>
+            </div>
+            <div class="panel-body">
+              <div class="mini-chart" id="pnlChart"></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Ringkasan Pair</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pair</th>
+                    <th>Trade</th>
+                    <th>Win Rate</th>
+                    <th>PNL</th>
+                  </tr>
+                </thead>
+                <tbody id="pairSummaryBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="journalView">
+        <div class="topbar">
+          <div>
+            <h2>Input Data Trading</h2>
+            <p>Tambah, edit, dan pantau detail setiap posisi trading.</p>
+          </div>
+          <div class="toolbar">
+            <button class="button secondary" type="button" id="clearFormButton">Reset Form</button>
+            <button class="button" type="button" id="goDashboardButton">Lihat Dashboard</button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3 id="formTitle">Trade Baru</h3>
+          </div>
+          <div class="panel-body">
+            <form id="tradeForm">
+              <input type="hidden" id="tradeId">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="tradeNo">No</label>
+                  <input id="tradeNo" type="number" min="1" required>
+                </div>
+                <div class="form-group">
+                  <label for="tradeDate">Tanggal</label>
+                  <input id="tradeDate" type="date" required>
+                </div>
+                <div class="form-group">
+                  <label for="session">Sesi</label>
+                  <select id="session" required>
+                    <option value="">Pilih sesi</option>
+                    <option>Asia</option>
+                    <option>London</option>
+                    <option>New York</option>
+                    <option>Overlap</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pair">Pair</label>
+                  <input id="pair" type="text" placeholder="EURUSD" required>
+                </div>
+                <div class="form-group">
+                  <label for="direction">Direction</label>
+                  <select id="direction" required>
+                    <option value="">Pilih arah</option>
+                    <option>Buy</option>
+                    <option>Sell</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="lot">Lot</label>
+                  <input id="lot" type="number" step="0.01" min="0" placeholder="0.10" required>
+                </div>
+                <div class="form-group">
+                  <label for="result">Win/Loss</label>
+                  <select id="result" required>
+                    <option value="">Pilih hasil</option>
+                    <option>Win</option>
+                    <option>Loss</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="entryPrice">Entry Price</label>
+                  <input id="entryPrice" type="number" step="0.00001" required>
+                </div>
+                <div class="form-group">
+                  <label for="closePrice">Close Price</label>
+                  <input id="closePrice" type="number" step="0.00001" required>
+                </div>
+                <div class="form-group">
+                  <label for="pips">Pips</label>
+                  <input id="pips" type="number" step="0.1" required>
+                </div>
+                <div class="form-group">
+                  <label for="pnl">PNL</label>
+                  <input id="pnl" type="number" step="0.01" required>
+                </div>
+                <div class="form-group">
+                  <label for="balance">Balance</label>
+                  <input id="balance" type="number" step="0.01" required>
+                </div>
+                <div class="form-group span-4">
+                  <label for="reason">Reason</label>
+                  <textarea id="reason" placeholder="Alasan entry, setup, manajemen risiko, atau catatan psikologi"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="button secondary" type="button" id="cancelEditButton" hidden>Batal Edit</button>
+                <button class="button" type="submit">Simpan Trade</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top: 16px;">
+          <div class="panel-header">
+            <h3>Daftar Trade</h3>
+            <span id="tradeCountLabel"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Tanggal</th>
+                  <th>Sesi</th>
+                  <th>Pair</th>
+                  <th>Direction</th>
+                  <th>Lot</th>
+                  <th>Win/Loss</th>
+                  <th>Entry</th>
+                  <th>Close</th>
+                  <th>Pips</th>
+                  <th>PNL</th>
+                  <th>Balance</th>
+                  <th>Reason</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tradeTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
