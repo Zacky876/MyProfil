@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anniversary 1 Tahun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+  <div class="page-aura" aria-hidden="true">
+    <span class="aura-glow glow-one"></span>
+    <span class="aura-glow glow-two"></span>
+    <span class="floating-heart heart-one"></span>
+    <span class="floating-heart heart-two"></span>
+    <span class="floating-heart heart-three"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Ke halaman utama">
+      <span class="brand-mark"></span>
+      <span>One Year</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#story">Cerita</a>
+      <a href="#moments">Momen</a>
+      <a href="#message">Pesan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="ornament ornament-top">1st</div>
+        <div class="ornament ornament-bottom">Forever</div>
+        <div class="ring ring-one"></div>
+        <div class="ring ring-two"></div>
+        <div class="ring ring-three"></div>
+        <div class="photo-stack">
+          <div class="photo photo-a">
+            <span>365</span>
+            <small>hari bersama</small>
+          </div>
+          <div class="photo photo-b"></div>
+          <div class="photo photo-c"></div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Anniversary 1 Tahun</p>
+        <h1>Satu tahun penuh cerita, tawa, dan rasa yang terus tumbuh.</h1>
+        <p class="hero-text">
+          Hari ini bukan cuma tentang tanggal. Ini tentang semua hal kecil yang bikin perjalanan ini terasa berarti.
+        </p>
+        <div class="love-stats" aria-label="Ringkasan perjalanan">
+          <span><strong>12</strong> bulan</span>
+          <span><strong>52</strong> minggu</span>
+          <span><strong>365</strong> hari</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#message">Buka Pesan</a>
+          <button class="button ghost" id="burstButton" type="button">Efek Wow</button>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#story" aria-label="Lanjut ke cerita">
+        <span></span>
+      </a>
+    </section>
+
+    <section id="story" class="section story-band">
+      <div class="section-heading">
+        <p class="eyebrow">Perjalanan</p>
+        <h2>Empat potongan cerita dari satu tahun yang sama-sama dijaga.</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="step">01</span>
+          <h3>Awal yang hangat</h3>
+          <p>Dari obrolan sederhana, semuanya mulai terasa dekat dan punya tempat sendiri.</p>
+        </article>
+        <article class="timeline-item">
+          <span class="step">02</span>
+          <h3>Belajar saling paham</h3>
+          <p>Ada beda, ada diam, ada diskusi. Tapi selalu ada alasan untuk kembali memilih bersama.</p>
+        </article>
+        <article class="timeline-item">
+          <span class="step">03</span>
+          <h3>Momen kecil yang besar</h3>
+          <p>Pesan singkat, jalan tanpa rencana, dan perhatian kecil yang diam-diam jadi kenangan.</p>
+        </article>
+        <article class="timeline-item">
+          <span class="step">04</span>
+          <h3>Hari ini</h3>
+          <p>Satu tahun selesai bukan sebagai akhir, tapi sebagai halaman pertama yang berhasil dilewati.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="moments" class="section moments-band">
+      <div class="section-heading compact">
+        <p class="eyebrow">Momen Favorit</p>
+        <h2>Galeri kecil untuk hal-hal yang sulit dilupakan.</h2>
+      </div>
+
+      <div class="moment-grid">
+        <article class="moment-card sunset">
+          <div class="moment-art"></div>
+          <h3>Tempat pertama</h3>
+          <p>Ganti teks ini dengan lokasi atau kenangan pertama yang paling berkesan.</p>
+        </article>
+        <article class="moment-card night">
+          <div class="moment-art"></div>
+          <h3>Obrolan panjang</h3>
+          <p>Untuk malam-malam yang rasanya cepat sekali habis karena terlalu nyaman.</p>
+        </article>
+        <article class="moment-card bloom">
+          <div class="moment-art"></div>
+          <h3>Janji sederhana</h3>
+          <p>Tetap saling memilih, bahkan saat hari tidak selalu mudah.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="message" class="section message-band">
+      <div class="message-shell">
+        <div>
+          <p class="eyebrow">Untuk Kamu</p>
+          <h2>Happy 1st Anniversary</h2>
+          <p>
+            Terima kasih sudah hadir, bertahan, dan membuat satu tahun ini punya banyak warna. Semoga langkah berikutnya
+            tetap penuh sabar, percaya, tawa, dan cerita baru yang lebih indah.
+          </p>
+        </div>
+        <button class="seal-button" id="messageButton" type="button">
+          <span>Buka Surprise</span>
+        </button>
+      </div>
+
+      <div class="secret-note" id="secretNote" aria-live="polite">
+        <h3>Aku pilih kamu, hari ini dan seterusnya.</h3>
+        <p>Semoga tahun kedua kita lebih dewasa, lebih hangat, dan lebih sering bahagia.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
